@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuck Norris Jokes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="cabecera">
+      <h1>Chuck Norris Jokes</h1>
+      <p class="subtitulo">Quan diu Hola, el hola demana perdó.</p>
+    </header>
+
+    <section class="barra-controls" aria-label="Filtre i accions">
+      <label for="categoria">Categoria</label>
+      <select id="categoria" aria-label="Filtrar acudits per categoria">
+        <option value="">Totes</option>
+      </select>
+      <button id="mesAcudits" type="button" aria-label="Afegir un acudit més">Més acudits</button>
+    </section>
+
+    <p id="estat" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="estatTexto"></span>
+    </p>
+
+    <section class="carrusel" aria-label="Carrusel d'acudits">
+      <button id="anterior" class="flecha flecha-izquierda" type="button" aria-label="Acudit anterior">‹</button>
+
+      <div id="carrusel" class="viewport">
+        <div id="pista" class="pista"></div>
+      </div>
+
+      <button id="seguent" class="flecha flecha-derecha" type="button" aria-label="Acudit següent">›</button>
+
+      <div class="indicadores">
+        <p id="indicador" class="indicador" aria-live="polite"></p>
+        <div id="puntos" class="puntos" role="group" aria-label="Punts de navegació"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

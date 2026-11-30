@@ -1,0 +1,632 @@
+:root {
+  color-scheme: dark;
+
+  /* Colors i accents. */
+  --color-fondo: #080c14;
+  --color-fondo-claro: #172033;
+  --color-panel: rgba(18, 26, 40, 0.86);
+  --color-tarjeta: #1b2537;
+  --color-texto: #f8fafc;
+  --color-texto-suave: #cbd5e1;
+  --color-primario: #ff7a1a;
+  --color-primario-oscuro: #d9480f;
+  --color-error: #ffb4a8;
+  --color-borde: rgba(255, 255, 255, 0.12);
+
+  /* Tipografies. */
+  --fuente-titulo: "Bangers", system-ui, sans-serif;
+  --fuente-texto: "Poppins", system-ui, sans-serif;
+  --fuente-meme: "Anton", Impact, sans-serif;
+
+  /* Formes i ombres. */
+  --radio: 1.25rem;
+  --sombra: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Fons fosc amb degradat i reflexos taronja. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  display: grid;
+  place-items: center;
+  font-family: var(--fuente-texto);
+  color: var(--color-texto);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 122, 26, 0.2), transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(217, 72, 15, 0.18), transparent 35%),
+    linear-gradient(135deg, var(--color-fondo-claro), var(--color-fondo) 70%);
+}
+
+.contenedor {
+  width: min(100%, 860px);
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border: 1px solid var(--color-borde);
+  border-radius: calc(var(--radio) + 0.35rem);
+  background: var(--color-panel);
+  box-shadow: var(--sombra);
+  backdrop-filter: blur(10px);
+}
+
+/* Capçalera cridanera. */
+.cabecera {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-primario);
+  text-shadow: 3px 3px 0 var(--color-primario-oscuro), 0 0 26px rgba(255, 122, 26, 0.35);
+}
+
+.subtitulo {
+  margin: 0.45rem 0 0;
+  color: var(--color-texto-suave);
+  font-size: clamp(0.85rem, 3vw, 1rem);
+}
+
+/* Barra superior de controls. */
+.barra-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.barra-controls label {
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.barra-controls select,
+.barra-controls button {
+  min-height: 2.6rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.barra-controls button {
+  border-color: transparent;
+  color: #1a0d00;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+}
+
+.barra-controls select option {
+  color: var(--color-texto);
+  background: var(--color-tarjeta);
+}
+
+.barra-controls select:hover,
+.barra-controls button:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primario);
+  box-shadow: 0 8px 20px rgba(255, 122, 26, 0.22);
+}
+
+/* Controls bloquejats mentre es tradueix. */
+.barra-controls select:disabled,
+.barra-controls button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 3px;
+}
+
+/* Estat de càrrega amb spinner i error discret. */
+#estat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+#estat.error {
+  color: var(--color-error);
+}
+
+#estat.error .spinner {
+  display: none;
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--color-primario);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Carrusel: fletxes als costats i pista lliscant. */
+.carrusel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.flecha {
+  width: 3rem;
+  height: 4rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-borde);
+  border-radius: 1rem;
+  color: var(--color-texto);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 2.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.flecha:hover {
+  transform: scale(1.05);
+  color: #1a0d00;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+  box-shadow: 0 10px 24px rgba(255, 122, 26, 0.3);
+}
+
+.viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radio);
+}
+
+.pista {
+  display: flex;
+  width: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+/* Targeta de l'acudit amb comilla decorativa. */
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-height: 320px;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(5rem, 15vw, 7rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background:
+    linear-gradient(160deg, rgba(255, 122, 26, 0.12), transparent 45%),
+    var(--color-tarjeta);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.slide::before {
+  content: "“";
+  position: absolute;
+  top: -0.25em;
+  left: 0.3em;
+  z-index: 1;
+  font-family: Georgia, serif;
+  font-size: clamp(6rem, 18vw, 10rem);
+  line-height: 1;
+  color: rgba(255, 122, 26, 0.18);
+  pointer-events: none;
+}
+
+/* Zona de la imatge del meme, amb degradat i reserva. */
+.slide-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(135deg, #442009, #141c2c 72%);
+}
+
+.slide-media::before {
+  content: "PAM!";
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.4em;
+  color: rgba(255, 255, 255, 0.1);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(6rem, 19vw, 11rem);
+  line-height: 1;
+  transform: rotate(-12deg);
+}
+
+.slide-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 122, 26, 0.22), transparent 35%),
+    linear-gradient(90deg, rgba(5, 8, 14, 0.28), rgba(5, 8, 14, 0.66));
+}
+
+.slide-media.tema-rayes {
+  background: repeating-linear-gradient(135deg, #202c43 0 12px, #172033 12px 24px);
+}
+
+.slide-media.tema-rayes::before {
+  content: "ZAS!";
+}
+
+.slide-media.tema-flames {
+  background: linear-gradient(145deg, #6d1b09, #2b1320 58%, #141c2c);
+}
+
+.slide-media.tema-flames::before {
+  content: "BOOM!";
+}
+
+.slide-media.tema-neon {
+  background: radial-gradient(ellipse at 75% 30%, #4c1870, #1d1738 48%, #101728);
+}
+
+.slide-media.tema-neon::before {
+  content: "WOW!";
+  color: rgba(255, 122, 26, 0.18);
+}
+
+.slide-media.tema-retro {
+  background: repeating-linear-gradient(0deg, #293552 0 3px, #202b43 3px 6px);
+}
+
+.slide-media.tema-retro::before {
+  content: "LEGEND";
+  font-size: clamp(4.5rem, 15vw, 8rem);
+}
+
+.slide-media.tema-comic {
+  background: radial-gradient(circle at 70% 40%, #6d3c09, #302016 44%, #141c2c 78%);
+}
+
+.slide-media.tema-comic::before {
+  content: "K.O.!";
+}
+
+/* Text del meme: blanc, gran, majúscules i contorn negre. */
+.text-acudit {
+  position: relative;
+  z-index: 3;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 auto;
+  max-width: 22ch;
+  font-family: var(--fuente-meme);
+  font-size: clamp(1.35rem, 6vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  overflow-wrap: anywhere;
+  transition: opacity 0.2s ease;
+  text-shadow:
+    2px 2px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    0 4px 12px rgba(0, 0, 0, 0.75);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.85);
+}
+
+.text-acudit.traducint {
+  opacity: 0.72;
+}
+
+/* Icona gran al costat del text del meme. */
+.icona-api {
+  position: relative;
+  z-index: 3;
+  grid-column: 2;
+  grid-row: 1;
+  width: clamp(5rem, 15vw, 7rem);
+  aspect-ratio: 1;
+  padding: 0.45rem;
+  object-fit: contain;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 1.25rem;
+  background: rgba(8, 12, 20, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.slide.sense-icona {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Original sota l'acudit: ocupa el que calga i es veu sencer. */
+.text-original {
+  display: none;
+  z-index: 3;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(92%, 34rem);
+  margin-top: 1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  color: var(--color-texto-suave);
+  background: rgba(0, 0, 0, 0.5);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.text-original.visible {
+  display: block;
+  animation: mostrar-original 0.25s ease both;
+}
+
+@keyframes mostrar-original {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.etiqueta-original {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--color-primario);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Botó d'original dins de la targeta. */
+.boto-original {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-top: -0.4rem;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  font: 600 0.78rem var(--fuente-texto);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.boto-original:hover {
+  color: #1a0d00;
+  background: var(--color-primario);
+  transform: translateY(-1px);
+}
+
+/* Indicador mentre MyMemory encara no ha respost. */
+.estat-traduccio {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 3;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: var(--color-texto-suave);
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Avís discret quan MyMemory no pot traduir, també sota l'acudit. */
+.avis-traduccio {
+  z-index: 3;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(92%, 34rem);
+  margin: 1rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
+  color: var(--color-texto-suave);
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* Comptador i puntets. */
+.indicadores {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.indicador {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.puntos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.punto {
+  width: 0.75rem;
+  height: 0.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--color-borde);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.punto:hover {
+  transform: scale(1.2);
+}
+
+.punto.activo {
+  width: 1.6rem;
+  border-color: var(--color-primario);
+  border-radius: 999px;
+  background: var(--color-primario);
+}
+
+/* Mòbil: fletxes i targeta més compactes. */
+@media (max-width: 600px) {
+  body {
+    place-items: start center;
+  }
+
+  .barra-controls {
+    border-radius: 1rem;
+  }
+
+  .barra-controls label {
+    width: 100%;
+    text-align: center;
+  }
+
+  .barra-controls select,
+  .barra-controls button {
+    flex: 1 1 100%;
+  }
+
+  .carrusel {
+    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+    gap: 0.35rem;
+  }
+
+  .flecha {
+    width: 2.75rem;
+    height: 3.5rem;
+    border-radius: 0.85rem;
+    font-size: 2.2rem;
+  }
+
+  .slide {
+    min-height: 270px;
+    padding: 1.5rem 0.9rem;
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+    gap: 0.5rem;
+  }
+
+  .text-acudit {
+    font-size: 1.15rem;
+  }
+
+  .icona-api {
+    width: 4.5rem;
+  }
+
+  .boto-original {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .contenedor {
+    padding: 0.75rem;
+  }
+
+  .slide {
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+    padding-inline: 0.65rem;
+  }
+
+  .icona-api {
+    width: 3.5rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  .carrusel {
+    grid-template-columns: 2.4rem minmax(0, 1fr) 2.4rem;
+  }
+
+  .flecha {
+    width: 2.4rem;
+    height: 3.2rem;
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pista,
+  .flecha,
+  .punto,
+  .boto-original,
+  .text-acudit,
+  .text-original,
+  .barra-controls select,
+  .barra-controls button {
+    transition: none;
+  }
+
+  .text-original.visible {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 1.6s;
+  }
+}
